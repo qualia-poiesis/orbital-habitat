@@ -1,0 +1,123 @@
+{
+  "projection": {
+    "active_harmonic_order": 12,
+    "bounds_max": [
+      9.5,
+      2.0999999046325684,
+      6.400000095367432
+    ],
+    "bounds_min": [
+      -9.5,
+      -1.2200000286102295,
+      -6.400000095367432
+    ],
+    "camera_aspect": 1.0,
+    "camera_distance": 32.66485595703125,
+    "camera_fit_margin": 1.0800000429153442,
+    "camera_target": [
+      0.0,
+      0.43999993801116943,
+      0.0
+    ],
+    "colors": "canonical-SurfaceReading",
+    "field_representation": "QuantizedMesh",
+    "holo_segment_count": 58,
+    "lighting": {
+      "ambient_intensity": 0.44999998807907104,
+      "clear_color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3400000035762787,
+        1.0
+      ],
+      "direct_intensity": 1.7999999523162842,
+      "environment_additive_fallback_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_direction": [
+        0.40824830532073975,
+        0.8164966106414795,
+        0.40824830532073975
+      ]
+    },
+    "materials": "canonical-MAT1",
+    "normals": "authored",
+    "requested_camera_distance": 32.66485595703125,
+    "screen_space_ao_available": true,
+    "screen_space_ao_radius_m": 0.05000000074505806,
+    "screen_space_ao_samples": 12,
+    "screen_space_ao_strength": 0.75,
+    "shadows_available": true,
+    "tangents": "absent-renderer-derived",
+    "texture_coordinates": "absent",
+    "triangle_count": 2080,
+    "vertex_count": 1076,
+    "vertical_tan_half_fov": 0.4142135679721832
+  },
+  "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
+  "schema": "synth.native-10d-preview/v1",
+  "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
+  "source": {
+    "bytes": 56768,
+    "path": "\\\\?\\C:\\github\\synth\\production\\orbital-habitat-20261203-a\\orbital-habitat.10d",
+    "sha256": "5c1b3203561ba922dd7634e51906c8365a744f24f284870a51b095eb4ddc7281"
+  },
+  "textures": {
+    "asset_key": "outputs/orbital-habitat.10d",
+    "hmc_sha256": "82408845f8a9dc384d831da191c6c9d2c9f05c70f9333dfe0acf158ed145e618",
+    "requested": 0,
+    "resident": 0
+  },
+  "views": [
+    {
+      "bytes": 209162,
+      "camera_distance_applied": 32.66485595703125,
+      "camera_distance_requested": 32.66485595703125,
+      "camera_pitch": 0.2800000011920929,
+      "camera_target": [
+        0.0,
+        0.43999993801116943,
+        0.0
+      ],
+      "camera_yaw": 0.7200000286102295,
+      "file": "three-quarter-view-assumed.png",
+      "height": 2048,
+      "sha256": "e0592df735eaa36feafc686e323d3407577c411a1cd9d4ca88cda14bc81f61b6",
+      "width": 2048
+    },
+    {
+      "bytes": 147182,
+      "camera_distance_applied": 32.66485595703125,
+      "camera_distance_requested": 32.66485595703125,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        0.43999993801116943,
+        0.0
+      ],
+      "camera_yaw": 1.5707963705062866,
+      "file": "side-view-assumed.png",
+      "height": 2048,
+      "sha256": "9968250b933afa19beb769864cab3e3e84cf991a274e9a4e90972e96802a45e3",
+      "width": 2048
+    },
+    {
+      "bytes": 134327,
+      "camera_distance_applied": 32.66485595703125,
+      "camera_distance_requested": 32.66485595703125,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        0.43999993801116943,
+        0.0
+      ],
+      "camera_yaw": 0.0,
+      "file": "front-view-assumed.png",
+      "height": 2048,
+      "sha256": "849d4c6c813aeb1fb24795f4d7503e97f37da0a5322ae1d2cfc8a50ab1c42865",
+      "width": 2048
+    }
+  ]
+}

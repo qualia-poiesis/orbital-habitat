@@ -1,0 +1,62 @@
+# Webizen High Harbor orbital habitat
+# Protecting the moral and material interests of the author (UDHR Article 27(2) / ICESCR Article 15(1)(c)).
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix made: <urn:qualia:made:> .
+@prefix q42:  <urn:qualia:ontology:> .
+@prefix ocs:  <https://webizen.au/ontology/ocs#> .
+@prefix design: <urn:qualia:design:orbital-habitat:> .
+@prefix part: <urn:qualia:design:orbital-habitat:part:> .
+
+design:rev1 a made:Artefact , made:Spacecraft , dcat:Dataset ;
+    rdfs:label "Webizen High Harbor orbital habitat"@en ;
+    dct:title "Webizen High Harbor orbital habitat"@en ;
+    dct:identifier <urn:qualia:design:orbital-habitat:rev1> , <did:q42:design:orbital_habitat> ;
+    odrl:hasPolicy "PermissiveCommons" ;
+    q42:inalienableMoralRights "true"^^xsd:boolean ;
+    q42:embodimentFormat "holographic-10d-v2" ;
+    q42:fiction "true"^^xsd:boolean ;
+    made:lengthM "19.000"^^xsd:decimal ;
+    made:widthM "12.800"^^xsd:decimal ;
+    made:heightM "3.200"^^xsd:decimal ;
+    ocs:homeFrame <did:q42:cosmos:earth> ;
+    ocs:homeUsri "urn:omni:v1:physical:observable:standard:earth:wgs84" ;
+    ocs:scaleRegime "PlanetaryWgs84" ;
+    made:hasComponent part:truss, part:core, part:lab_p, part:lab_s, part:cupola, part:array_p1, part:array_s1 .
+part:truss a made:Truss , made:Component ;
+    rdfs:label "Central truss"@en ;
+    made:jointKind "fixed" .
+
+part:core a made:HabitatModule , made:Component ;
+    rdfs:label "Core module"@en ;
+    made:jointKind "fixed" .
+
+part:lab_p a made:HabitatModule , made:Component ;
+    rdfs:label "Port laboratory"@en ;
+    made:jointKind "fixed" .
+
+part:lab_s a made:HabitatModule , made:Component ;
+    rdfs:label "Starboard laboratory"@en ;
+    made:jointKind "fixed" .
+
+part:cupola a made:ObservationCupola , made:Component ;
+    rdfs:label "Observation cupola"@en ;
+    made:jointKind "fixed" .
+
+part:array_p1 a made:SolarArray , made:Component ;
+    rdfs:label "Port solar array"@en ;
+    made:jointKind "fixed" .
+
+part:array_s1 a made:SolarArray , made:Component ;
+    rdfs:label "Starboard solar array"@en ;
+    made:jointKind "fixed" .
+
+@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+<https://qualia.poiesis.org/entities/orbital-habitat> poiesis:canonicalMadeWorldTwin true ;
+    <http://purl.org/dc/terms/creator> "Timothy Charles Holborn" ;
+    <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by-nc-nd/4.0/> .

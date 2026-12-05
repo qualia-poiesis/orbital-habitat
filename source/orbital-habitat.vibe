@@ -1,0 +1,191 @@
+// Webizen High Harbor orbital habitat. Truss + modules + arrays. Original DID. Metres.
+requires [capability("capability.invoke")];
+
+let m_truss = capability.invoke("hypermedia.manifold.loft", {sections:[[[-9.5000,-0.2800,-0.2800],[9.5000,-0.2800,-0.2800],[9.5000,-0.2800,0.2800],[-9.5000,-0.2800,0.2800]],[[-9.5000,0.2800,-0.2800],[9.5000,0.2800,-0.2800],[9.5000,0.2800,0.2800],[-9.5000,0.2800,0.2800]]],interpolation:"linear",caps:true});
+let m_truss_l = capability.invoke("hypermedia.manifold.loft", {sections:[[[-9.5000,-0.3200,-0.3200],[-3.2000,-0.3200,-0.3200],[-3.2000,-0.3200,0.3200],[-9.5000,-0.3200,0.3200]],[[-9.5000,0.3200,-0.3200],[-3.2000,0.3200,-0.3200],[-3.2000,0.3200,0.3200],[-9.5000,0.3200,0.3200]]],interpolation:"linear",caps:true});
+let m_truss_r = capability.invoke("hypermedia.manifold.loft", {sections:[[[3.2000,-0.3200,-0.3200],[9.5000,-0.3200,-0.3200],[9.5000,-0.3200,0.3200],[3.2000,-0.3200,0.3200]],[[3.2000,0.3200,-0.3200],[9.5000,0.3200,-0.3200],[9.5000,0.3200,0.3200],[3.2000,0.3200,0.3200]]],interpolation:"linear",caps:true});
+let m_core = capability.invoke("hypermedia.manifold.loft", {sections:[[[-2.4000,0.0000,1.0500],[-2.4000,0.3591,0.9867],[-2.4000,0.6749,0.8043],[-2.4000,0.9093,0.5250],[-2.4000,1.0340,0.1823],[-2.4000,1.0340,-0.1823],[-2.4000,0.9093,-0.5250],[-2.4000,0.6749,-0.8043],[-2.4000,0.3591,-0.9867],[-2.4000,0.0000,-1.0500],[-2.4000,-0.3591,-0.9867],[-2.4000,-0.6749,-0.8043],[-2.4000,-0.9093,-0.5250],[-2.4000,-1.0340,-0.1823],[-2.4000,-1.0340,0.1823],[-2.4000,-0.9093,0.5250],[-2.4000,-0.6749,0.8043],[-2.4000,-0.3591,0.9867]],[[2.4000,0.0000,1.0500],[2.4000,0.3591,0.9867],[2.4000,0.6749,0.8043],[2.4000,0.9093,0.5250],[2.4000,1.0340,0.1823],[2.4000,1.0340,-0.1823],[2.4000,0.9093,-0.5250],[2.4000,0.6749,-0.8043],[2.4000,0.3591,-0.9867],[2.4000,0.0000,-1.0500],[2.4000,-0.3591,-0.9867],[2.4000,-0.6749,-0.8043],[2.4000,-0.9093,-0.5250],[2.4000,-1.0340,-0.1823],[2.4000,-1.0340,0.1823],[2.4000,-0.9093,0.5250],[2.4000,-0.6749,0.8043],[2.4000,-0.3591,0.9867]]],interpolation:"linear",caps:true});
+let m_lab_p = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.6000,0.0000,2.7000],[-1.6000,0.3253,2.6353],[-1.6000,0.6010,2.4510],[-1.6000,0.7853,2.1753],[-1.6000,0.8500,1.8500],[-1.6000,0.7853,1.5247],[-1.6000,0.6010,1.2490],[-1.6000,0.3253,1.0647],[-1.6000,0.0000,1.0000],[-1.6000,-0.3253,1.0647],[-1.6000,-0.6010,1.2490],[-1.6000,-0.7853,1.5247],[-1.6000,-0.8500,1.8500],[-1.6000,-0.7853,2.1753],[-1.6000,-0.6010,2.4510],[-1.6000,-0.3253,2.6353]],[[1.6000,0.0000,2.7000],[1.6000,0.3253,2.6353],[1.6000,0.6010,2.4510],[1.6000,0.7853,2.1753],[1.6000,0.8500,1.8500],[1.6000,0.7853,1.5247],[1.6000,0.6010,1.2490],[1.6000,0.3253,1.0647],[1.6000,0.0000,1.0000],[1.6000,-0.3253,1.0647],[1.6000,-0.6010,1.2490],[1.6000,-0.7853,1.5247],[1.6000,-0.8500,1.8500],[1.6000,-0.7853,2.1753],[1.6000,-0.6010,2.4510],[1.6000,-0.3253,2.6353]]],interpolation:"linear",caps:true});
+let m_lab_s = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.6000,0.0000,-1.0000],[-1.6000,0.3253,-1.0647],[-1.6000,0.6010,-1.2490],[-1.6000,0.7853,-1.5247],[-1.6000,0.8500,-1.8500],[-1.6000,0.7853,-2.1753],[-1.6000,0.6010,-2.4510],[-1.6000,0.3253,-2.6353],[-1.6000,0.0000,-2.7000],[-1.6000,-0.3253,-2.6353],[-1.6000,-0.6010,-2.4510],[-1.6000,-0.7853,-2.1753],[-1.6000,-0.8500,-1.8500],[-1.6000,-0.7853,-1.5247],[-1.6000,-0.6010,-1.2490],[-1.6000,-0.3253,-1.0647]],[[1.6000,0.0000,-1.0000],[1.6000,0.3253,-1.0647],[1.6000,0.6010,-1.2490],[1.6000,0.7853,-1.5247],[1.6000,0.8500,-1.8500],[1.6000,0.7853,-2.1753],[1.6000,0.6010,-2.4510],[1.6000,0.3253,-2.6353],[1.6000,0.0000,-2.7000],[1.6000,-0.3253,-2.6353],[1.6000,-0.6010,-2.4510],[1.6000,-0.7853,-2.1753],[1.6000,-0.8500,-1.8500],[1.6000,-0.7853,-1.5247],[1.6000,-0.6010,-1.2490],[1.6000,-0.3253,-1.0647]]],interpolation:"linear",caps:true});
+let m_node = capability.invoke("hypermedia.manifold.loft", {sections:[[[0.0020,-1.2200,0.0000],[0.0018,-1.2200,0.0008],[0.0014,-1.2200,0.0014],[0.0008,-1.2200,0.0018],[0.0000,-1.2200,0.0020],[-0.0008,-1.2200,0.0018],[-0.0014,-1.2200,0.0014],[-0.0018,-1.2200,0.0008],[-0.0020,-1.2200,0.0000],[-0.0018,-1.2200,-0.0008],[-0.0014,-1.2200,-0.0014],[-0.0008,-1.2200,-0.0018],[0.0000,-1.2200,-0.0020],[0.0008,-1.2200,-0.0018],[0.0014,-1.2200,-0.0014],[0.0018,-1.2200,-0.0008]],[[0.3770,-1.1603,0.0000],[0.3483,-1.1603,0.1443],[0.2666,-1.1603,0.2666],[0.1443,-1.1603,0.3483],[0.0000,-1.1603,0.3770],[-0.1443,-1.1603,0.3483],[-0.2666,-1.1603,0.2666],[-0.3483,-1.1603,0.1443],[-0.3770,-1.1603,0.0000],[-0.3483,-1.1603,-0.1443],[-0.2666,-1.1603,-0.2666],[-0.1443,-1.1603,-0.3483],[0.0000,-1.1603,-0.3770],[0.1443,-1.1603,-0.3483],[0.2666,-1.1603,-0.2666],[0.3483,-1.1603,-0.1443]],[[0.7171,-0.9870,0.0000],[0.6625,-0.9870,0.2744],[0.5071,-0.9870,0.5071],[0.2744,-0.9870,0.6625],[0.0000,-0.9870,0.7171],[-0.2744,-0.9870,0.6625],[-0.5071,-0.9870,0.5071],[-0.6625,-0.9870,0.2744],[-0.7171,-0.9870,0.0000],[-0.6625,-0.9870,-0.2744],[-0.5071,-0.9870,-0.5071],[-0.2744,-0.9870,-0.6625],[0.0000,-0.9870,-0.7171],[0.2744,-0.9870,-0.6625],[0.5071,-0.9870,-0.5071],[0.6625,-0.9870,-0.2744]],[[0.9870,-0.7171,0.0000],[0.9119,-0.7171,0.3777],[0.6979,-0.7171,0.6979],[0.3777,-0.7171,0.9119],[0.0000,-0.7171,0.9870],[-0.3777,-0.7171,0.9119],[-0.6979,-0.7171,0.6979],[-0.9119,-0.7171,0.3777],[-0.9870,-0.7171,0.0000],[-0.9119,-0.7171,-0.3777],[-0.6979,-0.7171,-0.6979],[-0.3777,-0.7171,-0.9119],[0.0000,-0.7171,-0.9870],[0.3777,-0.7171,-0.9119],[0.6979,-0.7171,-0.6979],[0.9119,-0.7171,-0.3777]],[[1.1603,-0.3770,0.0000],[1.0720,-0.3770,0.4440],[0.8204,-0.3770,0.8204],[0.4440,-0.3770,1.0720],[0.0000,-0.3770,1.1603],[-0.4440,-0.3770,1.0720],[-0.8204,-0.3770,0.8204],[-1.0720,-0.3770,0.4440],[-1.1603,-0.3770,0.0000],[-1.0720,-0.3770,-0.4440],[-0.8204,-0.3770,-0.8204],[-0.4440,-0.3770,-1.0720],[0.0000,-0.3770,-1.1603],[0.4440,-0.3770,-1.0720],[0.8204,-0.3770,-0.8204],[1.0720,-0.3770,-0.4440]],[[1.2200,0.0000,0.0000],[1.1271,0.0000,0.4669],[0.8627,0.0000,0.8627],[0.4669,0.0000,1.1271],[0.0000,0.0000,1.2200],[-0.4669,0.0000,1.1271],[-0.8627,0.0000,0.8627],[-1.1271,0.0000,0.4669],[-1.2200,0.0000,0.0000],[-1.1271,0.0000,-0.4669],[-0.8627,0.0000,-0.8627],[-0.4669,0.0000,-1.1271],[0.0000,0.0000,-1.2200],[0.4669,0.0000,-1.1271],[0.8627,0.0000,-0.8627],[1.1271,0.0000,-0.4669]],[[1.1603,0.3770,0.0000],[1.0720,0.3770,0.4440],[0.8204,0.3770,0.8204],[0.4440,0.3770,1.0720],[0.0000,0.3770,1.1603],[-0.4440,0.3770,1.0720],[-0.8204,0.3770,0.8204],[-1.0720,0.3770,0.4440],[-1.1603,0.3770,0.0000],[-1.0720,0.3770,-0.4440],[-0.8204,0.3770,-0.8204],[-0.4440,0.3770,-1.0720],[0.0000,0.3770,-1.1603],[0.4440,0.3770,-1.0720],[0.8204,0.3770,-0.8204],[1.0720,0.3770,-0.4440]],[[0.9870,0.7171,0.0000],[0.9119,0.7171,0.3777],[0.6979,0.7171,0.6979],[0.3777,0.7171,0.9119],[0.0000,0.7171,0.9870],[-0.3777,0.7171,0.9119],[-0.6979,0.7171,0.6979],[-0.9119,0.7171,0.3777],[-0.9870,0.7171,0.0000],[-0.9119,0.7171,-0.3777],[-0.6979,0.7171,-0.6979],[-0.3777,0.7171,-0.9119],[0.0000,0.7171,-0.9870],[0.3777,0.7171,-0.9119],[0.6979,0.7171,-0.6979],[0.9119,0.7171,-0.3777]],[[0.7171,0.9870,0.0000],[0.6625,0.9870,0.2744],[0.5071,0.9870,0.5071],[0.2744,0.9870,0.6625],[0.0000,0.9870,0.7171],[-0.2744,0.9870,0.6625],[-0.5071,0.9870,0.5071],[-0.6625,0.9870,0.2744],[-0.7171,0.9870,0.0000],[-0.6625,0.9870,-0.2744],[-0.5071,0.9870,-0.5071],[-0.2744,0.9870,-0.6625],[0.0000,0.9870,-0.7171],[0.2744,0.9870,-0.6625],[0.5071,0.9870,-0.5071],[0.6625,0.9870,-0.2744]],[[0.3770,1.1603,0.0000],[0.3483,1.1603,0.1443],[0.2666,1.1603,0.2666],[0.1443,1.1603,0.3483],[0.0000,1.1603,0.3770],[-0.1443,1.1603,0.3483],[-0.2666,1.1603,0.2666],[-0.3483,1.1603,0.1443],[-0.3770,1.1603,0.0000],[-0.3483,1.1603,-0.1443],[-0.2666,1.1603,-0.2666],[-0.1443,1.1603,-0.3483],[0.0000,1.1603,-0.3770],[0.1443,1.1603,-0.3483],[0.2666,1.1603,-0.2666],[0.3483,1.1603,-0.1443]],[[0.0020,1.2200,0.0000],[0.0018,1.2200,0.0008],[0.0014,1.2200,0.0014],[0.0008,1.2200,0.0018],[0.0000,1.2200,0.0020],[-0.0008,1.2200,0.0018],[-0.0014,1.2200,0.0014],[-0.0018,1.2200,0.0008],[-0.0020,1.2200,0.0000],[-0.0018,1.2200,-0.0008],[-0.0014,1.2200,-0.0014],[-0.0008,1.2200,-0.0018],[0.0000,1.2200,-0.0020],[0.0008,1.2200,-0.0018],[0.0014,1.2200,-0.0014],[0.0018,1.2200,-0.0008]]],interpolation:"cubic",samples:3,caps:true});
+let m_cupola = capability.invoke("hypermedia.manifold.loft", {sections:[[[0.0020,1.0000,0.0000],[0.0017,1.0000,0.0010],[0.0010,1.0000,0.0017],[0.0000,1.0000,0.0020],[-0.0010,1.0000,0.0017],[-0.0017,1.0000,0.0010],[-0.0020,1.0000,0.0000],[-0.0017,1.0000,-0.0010],[-0.0010,1.0000,-0.0017],[0.0000,1.0000,-0.0020],[0.0010,1.0000,-0.0017],[0.0017,1.0000,-0.0010]],[[0.2105,1.0419,0.0000],[0.1823,1.0419,0.1052],[0.1052,1.0419,0.1823],[0.0000,1.0419,0.2105],[-0.1052,1.0419,0.1823],[-0.1823,1.0419,0.1052],[-0.2105,1.0419,0.0000],[-0.1823,1.0419,-0.1052],[-0.1052,1.0419,-0.1823],[0.0000,1.0419,-0.2105],[0.1052,1.0419,-0.1823],[0.1823,1.0419,-0.1052]],[[0.3889,1.1611,0.0000],[0.3368,1.1611,0.1945],[0.1945,1.1611,0.3368],[0.0000,1.1611,0.3889],[-0.1945,1.1611,0.3368],[-0.3368,1.1611,0.1945],[-0.3889,1.1611,0.0000],[-0.3368,1.1611,-0.1945],[-0.1945,1.1611,-0.3368],[0.0000,1.1611,-0.3889],[0.1945,1.1611,-0.3368],[0.3368,1.1611,-0.1945]],[[0.5081,1.3395,0.0000],[0.4401,1.3395,0.2541],[0.2541,1.3395,0.4401],[0.0000,1.3395,0.5081],[-0.2541,1.3395,0.4401],[-0.4401,1.3395,0.2541],[-0.5081,1.3395,0.0000],[-0.4401,1.3395,-0.2541],[-0.2541,1.3395,-0.4401],[0.0000,1.3395,-0.5081],[0.2541,1.3395,-0.4401],[0.4401,1.3395,-0.2541]],[[0.5500,1.5500,0.0000],[0.4763,1.5500,0.2750],[0.2750,1.5500,0.4763],[0.0000,1.5500,0.5500],[-0.2750,1.5500,0.4763],[-0.4763,1.5500,0.2750],[-0.5500,1.5500,0.0000],[-0.4763,1.5500,-0.2750],[-0.2750,1.5500,-0.4763],[0.0000,1.5500,-0.5500],[0.2750,1.5500,-0.4763],[0.4763,1.5500,-0.2750]],[[0.5081,1.7605,0.0000],[0.4401,1.7605,0.2541],[0.2541,1.7605,0.4401],[0.0000,1.7605,0.5081],[-0.2541,1.7605,0.4401],[-0.4401,1.7605,0.2541],[-0.5081,1.7605,0.0000],[-0.4401,1.7605,-0.2541],[-0.2541,1.7605,-0.4401],[0.0000,1.7605,-0.5081],[0.2541,1.7605,-0.4401],[0.4401,1.7605,-0.2541]],[[0.3889,1.9389,0.0000],[0.3368,1.9389,0.1945],[0.1945,1.9389,0.3368],[0.0000,1.9389,0.3889],[-0.1945,1.9389,0.3368],[-0.3368,1.9389,0.1945],[-0.3889,1.9389,0.0000],[-0.3368,1.9389,-0.1945],[-0.1945,1.9389,-0.3368],[0.0000,1.9389,-0.3889],[0.1945,1.9389,-0.3368],[0.3368,1.9389,-0.1945]],[[0.2105,2.0581,0.0000],[0.1823,2.0581,0.1052],[0.1052,2.0581,0.1823],[0.0000,2.0581,0.2105],[-0.1052,2.0581,0.1823],[-0.1823,2.0581,0.1052],[-0.2105,2.0581,0.0000],[-0.1823,2.0581,-0.1052],[-0.1052,2.0581,-0.1823],[0.0000,2.0581,-0.2105],[0.1052,2.0581,-0.1823],[0.1823,2.0581,-0.1052]],[[0.0020,2.1000,0.0000],[0.0017,2.1000,0.0010],[0.0010,2.1000,0.0017],[0.0000,2.1000,0.0020],[-0.0010,2.1000,0.0017],[-0.0017,2.1000,0.0010],[-0.0020,2.1000,0.0000],[-0.0017,2.1000,-0.0010],[-0.0010,2.1000,-0.0017],[0.0000,2.1000,-0.0020],[0.0010,2.1000,-0.0017],[0.0017,2.1000,-0.0010]]],interpolation:"cubic",samples:3,caps:true});
+let m_dock_f = capability.invoke("hypermedia.manifold.loft", {sections:[[[0.5500,0.0000,2.2000],[0.4955,0.2386,2.2000],[0.3429,0.4300,2.2000],[0.1224,0.5362,2.2000],[-0.1224,0.5362,2.2000],[-0.3429,0.4300,2.2000],[-0.4955,0.2386,2.2000],[-0.5500,0.0000,2.2000],[-0.4955,-0.2386,2.2000],[-0.3429,-0.4300,2.2000],[-0.1224,-0.5362,2.2000],[0.1224,-0.5362,2.2000],[0.3429,-0.4300,2.2000],[0.4955,-0.2386,2.2000]],[[0.5500,0.0000,3.1500],[0.4955,0.2386,3.1500],[0.3429,0.4300,3.1500],[0.1224,0.5362,3.1500],[-0.1224,0.5362,3.1500],[-0.3429,0.4300,3.1500],[-0.4955,0.2386,3.1500],[-0.5500,0.0000,3.1500],[-0.4955,-0.2386,3.1500],[-0.3429,-0.4300,3.1500],[-0.1224,-0.5362,3.1500],[0.1224,-0.5362,3.1500],[0.3429,-0.4300,3.1500],[0.4955,-0.2386,3.1500]]],interpolation:"linear",caps:true});
+let m_dock_a = capability.invoke("hypermedia.manifold.loft", {sections:[[[0.5500,0.0000,-3.1500],[0.4955,0.2386,-3.1500],[0.3429,0.4300,-3.1500],[0.1224,0.5362,-3.1500],[-0.1224,0.5362,-3.1500],[-0.3429,0.4300,-3.1500],[-0.4955,0.2386,-3.1500],[-0.5500,0.0000,-3.1500],[-0.4955,-0.2386,-3.1500],[-0.3429,-0.4300,-3.1500],[-0.1224,-0.5362,-3.1500],[0.1224,-0.5362,-3.1500],[0.3429,-0.4300,-3.1500],[0.4955,-0.2386,-3.1500]],[[0.5500,0.0000,-2.2000],[0.4955,0.2386,-2.2000],[0.3429,0.4300,-2.2000],[0.1224,0.5362,-2.2000],[-0.1224,0.5362,-2.2000],[-0.3429,0.4300,-2.2000],[-0.4955,0.2386,-2.2000],[-0.5500,0.0000,-2.2000],[-0.4955,-0.2386,-2.2000],[-0.3429,-0.4300,-2.2000],[-0.1224,-0.5362,-2.2000],[0.1224,-0.5362,-2.2000],[0.3429,-0.4300,-2.2000],[0.4955,-0.2386,-2.2000]]],interpolation:"linear",caps:true});
+let m_array_p1 = capability.invoke("hypermedia.manifold.loft", {sections:[[[-8.8000,0.0500,1.1500],[-3.4000,0.0500,1.1500],[-3.4000,0.0500,6.4000],[-8.8000,0.0500,6.4000]],[[-8.8000,0.1200,1.1500],[-3.4000,0.1200,1.1500],[-3.4000,0.1200,6.4000],[-8.8000,0.1200,6.4000]]],interpolation:"linear",caps:true});
+let m_array_p2 = capability.invoke("hypermedia.manifold.loft", {sections:[[[3.4000,0.0500,1.1500],[8.8000,0.0500,1.1500],[8.8000,0.0500,6.4000],[3.4000,0.0500,6.4000]],[[3.4000,0.1200,1.1500],[8.8000,0.1200,1.1500],[8.8000,0.1200,6.4000],[3.4000,0.1200,6.4000]]],interpolation:"linear",caps:true});
+let m_array_s1 = capability.invoke("hypermedia.manifold.loft", {sections:[[[-8.8000,0.0500,-6.4000],[-3.4000,0.0500,-6.4000],[-3.4000,0.0500,-1.1500],[-8.8000,0.0500,-1.1500]],[[-8.8000,0.1200,-6.4000],[-3.4000,0.1200,-6.4000],[-3.4000,0.1200,-1.1500],[-8.8000,0.1200,-1.1500]]],interpolation:"linear",caps:true});
+let m_array_s2 = capability.invoke("hypermedia.manifold.loft", {sections:[[[3.4000,0.0500,-6.4000],[8.8000,0.0500,-6.4000],[8.8000,0.0500,-1.1500],[3.4000,0.0500,-1.1500]],[[3.4000,0.1200,-6.4000],[8.8000,0.1200,-6.4000],[8.8000,0.1200,-1.1500],[3.4000,0.1200,-1.1500]]],interpolation:"linear",caps:true});
+let m_rad_p = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.8000,1.3500,2.4000],[1.8000,1.3500,2.4000],[1.8000,1.3500,4.6000],[-1.8000,1.3500,4.6000]],[[-1.8000,1.4200,2.4000],[1.8000,1.4200,2.4000],[1.8000,1.4200,4.6000],[-1.8000,1.4200,4.6000]]],interpolation:"linear",caps:true});
+let m_rad_s = capability.invoke("hypermedia.manifold.loft", {sections:[[[-1.8000,1.3500,-4.6000],[1.8000,1.3500,-4.6000],[1.8000,1.3500,-2.4000],[-1.8000,1.3500,-2.4000]],[[-1.8000,1.4200,-4.6000],[1.8000,1.4200,-4.6000],[1.8000,1.4200,-2.4000],[-1.8000,1.4200,-2.4000]]],interpolation:"linear",caps:true});
+let m_boom_p = capability.invoke("hypermedia.manifold.loft", {sections:[[[-0.0600,0.2000,0.9000],[0.0600,0.2000,0.9000],[0.0600,0.2000,1.2000],[-0.0600,0.2000,1.2000]],[[-0.0600,0.2800,0.9000],[0.0600,0.2800,0.9000],[0.0600,0.2800,1.2000],[-0.0600,0.2800,1.2000]]],interpolation:"linear",caps:true});
+let m_boom_s = capability.invoke("hypermedia.manifold.loft", {sections:[[[-0.0600,0.2000,-1.2000],[0.0600,0.2000,-1.2000],[0.0600,0.2000,-0.9000],[-0.0600,0.2000,-0.9000]],[[-0.0600,0.2800,-1.2000],[0.0600,0.2800,-1.2000],[0.0600,0.2800,-0.9000],[-0.0600,0.2800,-0.9000]]],interpolation:"linear",caps:true});
+
+let assembly = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {title:"Webizen High Harbor orbital habitat",parts:[{key:"truss",mesh:m_truss,semantic_id:"made:Truss#truss",color:[0.720,0.740,0.760,1.000],roughness:0.34,metallic:0.7,shading:"smooth"},{key:"truss_l",parent:"truss",mesh:m_truss_l,semantic_id:"made:Truss#truss_l",color:[0.720,0.740,0.760,1.000],roughness:0.34,metallic:0.7,shading:"smooth"},{key:"truss_r",parent:"truss",mesh:m_truss_r,semantic_id:"made:Truss#truss_r",color:[0.720,0.740,0.760,1.000],roughness:0.34,metallic:0.7,shading:"smooth"},{key:"node",parent:"truss",mesh:m_node,semantic_id:"made:HabitatNode#node",color:[0.900,0.910,0.930,1.000],roughness:0.28,metallic:0.22,shading:"smooth"},{key:"core",parent:"node",mesh:m_core,semantic_id:"made:HabitatModule#core",color:[0.900,0.910,0.930,1.000],roughness:0.28,metallic:0.22,shading:"smooth"},{key:"lab_p",parent:"node",mesh:m_lab_p,semantic_id:"made:HabitatModule#lab_p",color:[0.900,0.910,0.930,1.000],roughness:0.28,metallic:0.22,shading:"smooth"},{key:"lab_s",parent:"node",mesh:m_lab_s,semantic_id:"made:HabitatModule#lab_s",color:[0.900,0.910,0.930,1.000],roughness:0.28,metallic:0.22,shading:"smooth"},{key:"cupola",parent:"node",mesh:m_cupola,semantic_id:"made:ObservationCupola#cupola",color:[0.180,0.280,0.420,1.000],roughness:0.12,metallic:0.18,shading:"smooth"},{key:"dock_f",parent:"core",mesh:m_dock_f,semantic_id:"made:DockingAdapter#dock_f",color:[0.550,0.560,0.580,1.000],roughness:0.32,metallic:0.55,shading:"smooth"},{key:"dock_a",parent:"core",mesh:m_dock_a,semantic_id:"made:DockingAdapter#dock_a",color:[0.550,0.560,0.580,1.000],roughness:0.32,metallic:0.55,shading:"smooth"},{key:"array_p1",parent:"truss",mesh:m_array_p1,semantic_id:"made:SolarArray#array_p1",color:[0.080,0.160,0.420,1.000],roughness:0.2,metallic:0.16,shading:"smooth"},{key:"array_p2",parent:"truss",mesh:m_array_p2,semantic_id:"made:SolarArray#array_p2",color:[0.080,0.160,0.420,1.000],roughness:0.2,metallic:0.16,shading:"smooth"},{key:"array_s1",parent:"truss",mesh:m_array_s1,semantic_id:"made:SolarArray#array_s1",color:[0.080,0.160,0.420,1.000],roughness:0.2,metallic:0.16,shading:"smooth"},{key:"array_s2",parent:"truss",mesh:m_array_s2,semantic_id:"made:SolarArray#array_s2",color:[0.080,0.160,0.420,1.000],roughness:0.2,metallic:0.16,shading:"smooth"},{key:"rad_p",parent:"node",mesh:m_rad_p,semantic_id:"made:Radiator#rad_p",color:[0.780,0.580,0.180,1.000],roughness:0.3,metallic:0.5,shading:"smooth"},{key:"rad_s",parent:"node",mesh:m_rad_s,semantic_id:"made:Radiator#rad_s",color:[0.780,0.580,0.180,1.000],roughness:0.3,metallic:0.5,shading:"smooth"},{key:"boom_p",parent:"truss",mesh:m_boom_p,semantic_id:"made:SolarBoom#boom_p",color:[0.720,0.740,0.760,1.000],roughness:0.34,metallic:0.7,shading:"smooth"},{key:"boom_s",parent:"truss",mesh:m_boom_s,semantic_id:"made:SolarBoom#boom_s",color:[0.720,0.740,0.760,1.000],roughness:0.34,metallic:0.7,shading:"smooth"}]});
+
+let frame_mesh = capability.invoke("hypermedia.manifold.simplify", {
+    mesh: assembly.mesh, mode: "decimate", target_triangles: 4800, max_error: 0.0256
+});
+let unwrapped = capability.invoke("hypermedia.surface.unwrap_slim", { mesh: frame_mesh, iterations: 6 });
+let mikkt = capability.invoke("hypermedia.surface.compute_mikktspace", { mesh: frame_mesh, uvs: unwrapped.uvs });
+let surface_maps = capability.invoke("hypermedia.surface.synthesize_maps", {
+    side: 512, seed: 24014, tint: [0.9000,0.9100,0.9300], contrast: 0.24, relief: 0.005,
+    bands: [18, 4], band_strength: 0.28, roughness: 0.3, metallic: 0.35
+});
+let surface_pbr_set = capability.invoke("hypermedia.surface.pack_pbr_set", {
+    colour: surface_maps.colour, normal: surface_maps.normal, orm: surface_maps.orm
+});
+let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
+    closure: "principled_v2", base_color: [0.9000,0.9100,0.9300],
+    roughness: 0.3, metallic: 0.35, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
+});
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
+    mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
+    colour_map: surface_pbr_set.colour, normal_map: surface_pbr_set.normal, orm_map: surface_pbr_set.orm,
+    albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/orbital-habitat", topology: true, spatial_index: true
+});
+
+let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {
+    source: pbr_base,
+    joints: [
+        { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_structural_datum", swing_twist_rad: [0.05, 0.05, -0.05, 0.05], solver_regime: 0, bone_length_m: 1.12, segment_mass_kg: 21800.46, epistemic_tier: 1, confidence_q8: 250 },
+        { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_primary_mechanism", parent: 0, swing_twist_rad: [0.65, 0.65, -1.57, 1.57], solver_regime: 1, bone_length_m: 3.84, segment_mass_kg: 9083.52, epistemic_tier: 1, confidence_q8: 245 },
+        { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_service_port_or_socket", parent: 0, swing_twist_rad: [0.25, 0.25, -0.52, 0.52], solver_regime: 1, bone_length_m: 4.75, segment_mass_kg: 5450.11, epistemic_tier: 1, confidence_q8: 245 }
+    ]
+});
+let rig_binds = [
+    { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_structural_datum", world_position_m: [0.0, 0.0, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_primary_mechanism", world_position_m: [0.0, 1.76, 4.18], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] },
+    { iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_service_port_or_socket", world_position_m: [2.816, 0.96, 0.0], world_rotor_wxyz: [1.0, 0.0, 0.0, 0.0] }
+];
+let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 25.65, actor_group_iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/orbital-habitat"
+});
+let skinned = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
+    source: skl2.container_10d, rig: skl2.rig, binds: rig_binds, method: "envelope",
+    falloff_m: 25.65, actor_group_iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_structural_datum", context_iri: "https://qualia.poiesis.org/entities/orbital-habitat",
+    morph_targets: [
+        {
+            iri: "https://qualia.poiesis.org/entities/orbital-habitat#morph_operational_deployment",
+            deltas: [{ vertex: 0, position_m: [0.0, 0.064, 0.08] }, { vertex: 1, position_m: [0.0, 0.048, 0.0] }]
+        },
+        {
+            iri: "https://qualia.poiesis.org/entities/orbital-habitat#morph_thermal_and_service_load",
+            deltas: [{ vertex: 2, position_m: [0.0, -0.016, 0.0] }]
+        }
+    ]
+});
+let pheno_compact = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 33427.37, rest_height_m: 3.2,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: -0.048, initial_spring_velocity_m_s: 0.0
+});
+let pheno_heavy = capability.invoke("hypermedia.kinetics.step_cartoon_kinetics", {
+    source: base_skin.mesh, steps: 3, step_s: 0.015, mass_kg: 39240.83, rest_height_m: 3.2,
+    pivot_m: [0.0, 0.0, 0.0], initial_spring_displacement_m: 0.0384, initial_spring_velocity_m_s: 0.0
+});
+let eont_10d = capability.invoke("qualia.manifold.compile_ssm1_and_eont_affordances", {
+    source: skl2.container_10d,
+    taxon_iri: "https://qualia.poiesis.org/entities/orbital-habitat",
+    envelope: {
+        length_m: [0.01, 95.0],
+        width_m: [0.01, 64.0],
+        height_m: [0.01, 20.0],
+        mass_kg: [0.05, 181670.5]
+    },
+    frame_mass_kg: 36334.1,
+    phenotypes: [
+        { mesh: base_skin.mesh, mass_kg: 36334.1 },
+        { mesh: pheno_compact.mesh, mass_kg: 33427.37 },
+        { mesh: pheno_heavy.mesh, mass_kg: 39240.83 }
+    ],
+    mode_count: 2,
+    affordances: [
+        { action_iri: "https://qualia.poiesis.org/entities/orbital-habitat#act_mechanism_actuate", anchor_joint_iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_primary_mechanism", capability_iri: "https://qualia.poiesis.org/ontology#MechanismActuation", topic_iri: "https://qualia.poiesis.org/topic/mechanism_actuate", category: "physical" },
+        { action_iri: "https://qualia.poiesis.org/entities/orbital-habitat#act_service_hatch_inspect", anchor_joint_iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_structural_datum", capability_iri: "https://qualia.poiesis.org/ontology#StewardInspection", topic_iri: "https://qualia.poiesis.org/topic/service_hatch_inspect", category: "sensing" },
+        { action_iri: "https://qualia.poiesis.org/entities/orbital-habitat#act_couple_utility_bus", anchor_joint_iri: "https://qualia.poiesis.org/entities/orbital-habitat#joint_service_port_or_socket", capability_iri: "https://qualia.poiesis.org/ontology#UtilityPortCouple", topic_iri: "https://qualia.poiesis.org/topic/utility_bus_couple", category: "sensing" }
+    ],
+    developmental_keyframes: [
+        { age_days: 0.0, stage: 1, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 1.0 },
+        { age_days: 3650.0, stage: 2, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.98 },
+        { age_days: 10950.0, stage: 3, crown_scale: 1.0, trunk_scale: 1.0, lai_multiplier: 0.95 }
+    ]
+});
+let gtop_res = capability.invoke("qualia.topology.harbour_gtop_geometry_graphs", {
+    source: base_skin.mesh,
+    geometry_iri: "https://qualia.poiesis.org/entities/orbital-habitat#gtop",
+    metric_regime: "Euclidean",
+    graphs: [
+        {
+            graph_iri: "https://qualia.poiesis.org/entities/orbital-habitat#spatial_ports_clearances_and_sockets",
+            role: "SemanticOverlay",
+            morphology: "DirectedMultigraph",
+            anchors: [
+                { domain: "Vertex", cell_index: 0 },
+                { domain: "Vertex", cell_index: 1 },
+                { domain: "Vertex", cell_index: 2 }
+            ],
+            edges: []
+        }
+    ]
+});
+
+let xpbd_state = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
+    bodies: [
+        { id: "foundation_datum", position: [0.0, 0.0, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.4, inv_mass: 0.0 },
+        { id: "primary_mechanism", position: [0.0, 1.6, 0.0], velocity: [0.01, 0.0, 0.0], radius: 0.35, inv_mass: 0.0 }
+    ],
+    area_override: { bounds_min: [-25.0, -2.0, -25.0], bounds_max: [25.0, 25.0, 25.0], gravity: [0.0, 0.0, 0.0], linear_damping: 0.22, wind: [0.5, 0.0, 0.2] },
+    dt: 0.015625, steps: 6, substeps: 4, ground_y: 0.0
+});
+let nla_eval = capability.invoke("hypermedia.kinetics.evaluate_nla_channelbag", {
+    strips: [
+        { name: "mechanism_actuate", start_time: 0.0, end_time: 1.2, weight: 1.0, blend_mode: "replace", start_val: [0.0, 0.0, 0.0], end_val: [0.0, 0.12, 0.0], transition: "sine" },
+        { name: "service_hatch_inspect", start_time: 0.3, end_time: 1.5, weight: 0.8, blend_mode: "add", start_val: [0.0, 0.0, 0.0], end_val: [0.05, 0.0, 0.0], transition: "cubic" }
+    ],
+    eval_time: 0.6
+});
+let ik_chain = capability.invoke("hypermedia.kinetics.solve_two_bone_ik", {
+    root: [0.0, 0.1, 0.0], target: [0.25, 0.55, 0.25], pole: [0.0, 1.0, 0.0], upper_length: 0.45, lower_length: 0.42
+});
+let motor_fti = capability.invoke("hypermedia.kinetics.interpolate_motor_fti", {
+    prev_position: [0.0, 0.0, 0.0], prev_rotation: [0.0, 0.0, 0.0, 1.0],
+    curr_position: [0.01, 0.0, 0.02], curr_rotation: [0.0, 0.0436, 0.0, 0.9990], alpha: 0.5, teleport: false
+});
+
+let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 1800, max_error: 0.0640 });
+let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 650, max_error: 0.1536 });
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/orbital-habitat#lod1", topology: true, spatial_index: true });
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", { mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://qualia.poiesis.org/entities/orbital-habitat#lod2", topology: true, spatial_index: true });
+
+let material_m64 = capability.invoke("hypermedia.geodesy.compile_m64", {
+    origin_lat_lon: [-35.326, 148.950], base_elevation_m: 0.0, grid_side: 16, record_mode: "strata",
+    strokes: [
+        { op: "raise", x: 8.0, y: 8.0, radius: 5.5, strength: 0.18, falloff: "gaussian" },
+        { op: "smooth", x: 8.0, y: 8.0, radius: 7.0, strength: 0.32, falloff: "gaussian" }
+    ]
+});
+let field_emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-2.0, -0.5, -2.0], voxel_size: 1.0, grid_dims: [4, 4, 4], epoch_s: 1732060800.0,
+    sources: [{ position: [0.0, 1.2, 0.0], e_amplitude: [8.0, 7.5, 6.0], wavelength_nm: 555.0, phase: 0.0, stokes: [0.15, 0.05, 0.0] }],
+    dipoles: [{ position: [0.0, 0.6, 0.0], dipole_moment: [0.02, 0.03, 0.01], carrier_hz: 2400000000.0, potential_v: 24.0, label: "telemetry_and_power_bus" }],
+    constitutive: { epsilon_r: 5.8, mu_r: 1.0, conductivity_s_per_m: 0.038, model: "made_world_engineered_assembly", label: "orbital-habitat EMF" }
+});
+let spectral_slice = capability.invoke("hypermedia.electromagnetics.render_spectral_slice", { emf: field_emf, axis: "z", slice_index: 2, width: 256, height: 256, exposure: 1.4 });
+let spectral_slice_png = capability.invoke("hypermedia.radiance.encode_rgba_png", { image: spectral_slice });
+
+let mut asset = { files: [
+    { key: "orbital-habitat.10d", resource: eont_10d.container_10d },
+    { key: "orbital-habitat-pbr.10d", resource: eont_10d.container_10d },
+    { key: "lods/lod0.10d", resource: skinned.container_10d },
+    { key: "lods/lod1.10d", resource: lod1_10d },
+    { key: "lods/lod2.10d", resource: lod2_10d },
+    { key: "orbital-habitat-gtop.q42", resource: gtop_res.gtop },
+    { key: "orbital-habitat-material.m64", resource: material_m64 },
+    { key: "orbital-habitat-field.emf", resource: field_emf },
+    { key: "surface-albedo.png", resource: surface_pbr_set.colour },
+    { key: "surface-normal.png", resource: surface_pbr_set.normal },
+    { key: "surface-orm.png", resource: surface_pbr_set.orm },
+    { key: "spectral-slice.png", resource: spectral_slice_png },
+    { key: "turnaround.png", resource: assembly.turntable_png },
+    { key: "blueprint.svg", resource: assembly.blueprint_svg }
+] };
