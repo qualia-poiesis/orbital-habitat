@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 56768,
-    "path": "\\\\?\\C:\\github\\synth\\production\\orbital-habitat-20261203-a\\orbital-habitat.10d",
+    "path": "\\/?/<workspace>/synth/production/orbital-habitat-20261203-a/orbital-habitat.10d",
     "sha256": "5c1b3203561ba922dd7634e51906c8365a744f24f284870a51b095eb4ddc7281"
   },
   "textures": {

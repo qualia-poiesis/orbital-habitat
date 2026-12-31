@@ -1,24 +1,18 @@
-@prefix qualia: <https://qualiadb.org/ontology#> .
-@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qualia: <https://ns.civics.au/qualiadb/ontology#> .
+@prefix poiesis: <https://ns.civics.au/poiesis/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://qualia.poiesis.org/entities/orbital-habitat>
-    a poiesis:EngineeredArtefactTwin ;
-    dcterms:title "Orbital Habitat" ;
-    dcterms:creator "Timothy Charles Holborn" ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
-    qualia:humanRightsBasis "UDHR Article 27(2) and ICESCR Article 15(1)(c) — moral and material interests of the natural-person author under Permissive Commons" ;
-    qualia:domain "made_world" ;
-    qualia:hasHolographic10dv2 true ;
-    qualia:hasSkl2Rig true ;
-    qualia:hasMrp1MorphTargets true ;
-    qualia:hasEontAffordances true ;
-    qualia:hasGtopBoundaryGraph <https://qualia.poiesis.org/entities/orbital-habitat#gtop> ;
-    qualia:stratumL0 "structural_foundation_grade_and_material_continuum_m64" ;
-    qualia:stratumL1 "pga_skl2_articulated_mechanism_xpbd_and_gtop_spatial_ports" ;
-    qualia:stratumL2 "thermal_fluid_bus_and_service_wear_morph_dynamics" ;
-    qualia:stratumL3 "alloy_timber_ceramic_polymer_surface_chemistry" ;
-    qualia:stratumL4 "biocompatible_sanitation_food_and_water_stewardship_hygiene" ;
-    qualia:stratumL5 "community_grounds_circular_resource_and_socket_ecology" ;
-    qualia:stratumL6QuantumPhysics "principled_bsdf_photonic_pbr_and_telemetry_emf_coupling" .
+<https://ns.civics.au/entities/orbital-habitat> a poiesis:EngineeredArtefactTwin ;
+    dct:title "Multi-Module Truss Orbital Habitat" ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    qualia:assetClass "orbital_craft" ;
+    qualia:humanReviewStatus "PENDING_HUMAN_REVIEW" ;
+    qualia:stratumL0 "station_datum_plane_m64" ;
+    qualia:stratumL1 "skl2_solar_alpha_joint_radiator_and_dish_tree" ;
+    qualia:stratumL2 "reaction_wheel_torque_and_thermal_radiative_flux" ;
+    qualia:stratumL3 "aluminium_lithium_hull_gold_mli_pv_cells" ;
+    qualia:stratumL4 "microgravity_eclss_water_air_and_crew_health" ;
+    qualia:stratumL5 "berthing_nodes_truss_and_relay_sockets" ;
+    qualia:stratumL6QuantumPhysics "photovoltaic_quantum_eff_and_sband_emf" .
