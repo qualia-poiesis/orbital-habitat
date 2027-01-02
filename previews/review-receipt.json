@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 63296,
-    "path": "\\\\?\\C:\\github\\poiesis\\orbital-habitat\\dist\\orbital-habitat.10d",
+    "path": "orbital-habitat/dist/orbital-habitat.10d",
     "sha256": "bf7d5282ec4db3ba64abc10248534fcbf3fa0d20e767a0ba01bf6f108816a030"
   },
   "textures": {
     "asset_key": "outputs/orbital-habitat.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\poiesis\\orbital-habitat\\dist\\orbital-habitat.hmc",
+    "hmc_path": "orbital-habitat/dist/orbital-habitat.hmc",
     "hmc_sha256": "15a3aeaa2d886133b87d20a01b97a6e01726a936c4e161cca83ecbd805933ba6",
     "requested": 0,
     "resident": 0
